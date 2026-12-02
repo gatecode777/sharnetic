@@ -1,7 +1,7 @@
 import 'server-only';
 import { NextResponse } from 'next/server';
 import connectDB from './db';
-import { planRefresh } from './revalidate';
+import { isCatalogWrite, refreshCatalog } from './revalidate';
 
 /**
  * Small Express-compatible layer for Next.js Route Handlers.
@@ -178,9 +178,7 @@ function errorResponse(err) {
 export function handle(...chain) {
   return async function routeHandler(request, ctx) {
     const res = new ApiResponse();
-    // Set when the request may change public pages; run after the controller.
-    let refresh = null;
-    let failedStatus = 0;
+    let catalogWrite = false;
 
     try {
       const req = await buildRequest(request, ctx);
@@ -188,7 +186,7 @@ export function handle(...chain) {
 
       for (const fn of chain) {
         // Reaching the last function (the controller) means auth passed; it may change catalog data.
-        if (fn === chain[chain.length - 1]) refresh = await planRefresh(req.method, req.path);
+        if (fn === chain[chain.length - 1]) catalogWrite = isCatalogWrite(req.method, req.path);
 
         let nextCalled = false;
         let nextError;
@@ -206,10 +204,10 @@ export function handle(...chain) {
         throw new HttpError(500, 'No response was sent by the route handler');
       }
     } catch (err) {
-      failedStatus = err?.statusCode || 500;
       return errorResponse(err);
     } finally {
-      if (refresh) await refresh(failedStatus || res.statusCode, failedStatus ? null : res.body);
+      // Also after a failure: a bulk import can save some rows before it stops.
+      if (catalogWrite) refreshCatalog();
     }
 
     return res.toResponse();

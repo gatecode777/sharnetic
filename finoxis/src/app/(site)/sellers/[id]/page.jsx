@@ -4,8 +4,8 @@ import JsonLd from '@/components/JsonLd';
 import { getSellerPageData } from '@/server/pageData';
 import { sellerJsonLd, sellerMetadata } from '@/server/seo';
 
-// Cached for up to 24 hours; admin edits refresh it immediately (server/revalidate.js).
-export const revalidate = 86400;
+// Cached for up to 1 hour; admin edits refresh it immediately (server/revalidate.js).
+export const revalidate = 3600;
 export async function generateStaticParams() {
   return []; // build nothing up front; cache each page on first request
 }

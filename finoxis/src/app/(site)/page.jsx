@@ -3,8 +3,8 @@ import JsonLd from '@/components/JsonLd';
 import { getHomeData } from '@/server/pageData';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/site';
 
-// Cached for up to 24 hours; admin edits refresh it immediately (server/revalidate.js).
-export const revalidate = 86400;
+// Cached for up to 1 hour; admin edits refresh it immediately (server/revalidate.js).
+export const revalidate = 3600;
 
 export const metadata = { alternates: { canonical: '/' } };
 
