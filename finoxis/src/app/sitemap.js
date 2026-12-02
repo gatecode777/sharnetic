@@ -4,10 +4,11 @@ import Seller from '@/server/models/Seller';
 import Category from '@/server/models/Category';
 import { absoluteUrl } from '@/lib/site';
 import { categoryPath, productPath, sellerPath } from '@/lib/routes';
+import { retrySoon } from '@/server/cacheTimes';
 
-// Served at /sitemap.xml and rebuilt from the database at most once an hour,
+// Served at /sitemap.xml and rebuilt from the database at most once a day,
 // so new products, suppliers and categories appear automatically.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const STATIC_PAGES = [
   { path: '/', changeFrequency: 'daily', priority: 1 },
@@ -30,9 +31,9 @@ export default async function sitemap() {
   try {
     await connectDB();
     const [categories, sellers, products] = await Promise.all([
-      Category.find({}).select('_id slug isActive updatedAt').lean(),
-      Seller.find({ isActive: true }).select('_id slug updatedAt').lean(),
-      Product.find({ isActive: true }).select('slug category updatedAt').sort({ updatedAt: -1 }).lean(),
+      Category.find({}).select('_id slug isActive updatedAt').sort({ _id: 1 }).lean(),
+      Seller.find({ isActive: true }).select('_id slug updatedAt').sort({ _id: 1 }).lean(),
+      Product.find({ isActive: true }).select('slug category updatedAt').sort({ updatedAt: -1, _id: 1 }).lean(),
     ]);
 
     // Category listings: /shop/<category-slug>
@@ -68,6 +69,7 @@ export default async function sitemap() {
   } catch (err) {
     // Database unreachable: still serve a valid sitemap with the main pages.
     console.error('sitemap error:', err.message);
+    await retrySoon();
   }
 
   return entries.slice(0, MAX_URLS);

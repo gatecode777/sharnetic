@@ -21,6 +21,7 @@ import '@/styles/admin/AdminProfile.css';
 import '@/styles/index.css';
 import '@/styles/responsive.css';
 
+import Script from 'next/script';
 import Providers from './providers';
 import { SITE_URL } from '@/lib/site';
 
@@ -28,7 +29,7 @@ export const metadata = {
   // Makes every relative canonical / Open Graph URL absolute (https://www.finoxis.org/...).
   metadataBase: new URL(SITE_URL),
   // Google Search Console ownership check. Keep this, or Google can lose the verification.
-  verification: { google: 'jv8vOmDeXMOWAiwuNd6hbebthOzLxYaIapQHGEmkD0o' },
+  verification: { google: 'EaEVTUt1PwUikpuDCYSxNaD5VnDOuJQVOxvZvdb74yM' },
   title: {
     default: 'Finoxis | B2B Marketplace & Verified Suppliers',
     template: '%s | Finoxis',
@@ -75,6 +76,10 @@ const IMAGE_ERROR_REPLAY = `(function(){
   }, true);
 })();`;
 
+// Google Analytics 4 (finoxis.org). Loads after the page is interactive, so it never slows it down.
+// GA4 counts page changes inside the site automatically (enhanced measurement: browser history events).
+const GA_MEASUREMENT_ID = 'G-GQR3V0ZDEC';
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -83,6 +88,13 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Providers>{children}</Providers>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
