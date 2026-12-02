@@ -5,8 +5,8 @@ import { getProductPageData } from '@/server/pageData';
 import { productJsonLd, productMetadata } from '@/server/seo';
 import { productPath } from '@/lib/routes';
 
-// Cached for up to 1 hour; admin edits refresh it immediately (server/revalidate.js).
-export const revalidate = 3600;
+// Cached for up to 24 hours; admin edits refresh it immediately (server/revalidate.js).
+export const revalidate = 86400;
 export async function generateStaticParams() {
   return []; // build nothing up front; cache each page on first request
 }

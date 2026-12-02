@@ -4,16 +4,17 @@ import Product from '@/server/models/Product';
 import Seller from '@/server/models/Seller';
 import { COMPANY, absoluteUrl } from '@/lib/site';
 import { categoryPath } from '@/lib/routes';
+import { retrySoon } from '@/server/cacheTimes';
 
 // Served at /llms.txt — a Markdown summary of Finoxis for AI search engines
-// (ChatGPT, Perplexity, Gemini...). Category list and counts refresh hourly.
-export const revalidate = 3600;
+// (ChatGPT, Perplexity, Gemini...). Category list and counts refresh daily.
+export const revalidate = 86400;
 
 async function loadDirectoryFacts() {
   try {
     await connectDB();
     const [categories, productCount, sellerCount, verifiedCount] = await Promise.all([
-      Category.find({ isActive: true }).select('_id name slug description').sort({ order: 1, createdAt: -1 }).lean(),
+      Category.find({ isActive: true }).select('_id name slug description').sort({ order: 1, createdAt: -1, _id: 1 }).lean(),
       Product.countDocuments({ isActive: true }),
       Seller.countDocuments({ isActive: true }),
       Seller.countDocuments({ isActive: true, isVerified: true }),
@@ -21,6 +22,7 @@ async function loadDirectoryFacts() {
     return { categories, productCount, sellerCount, verifiedCount };
   } catch (err) {
     console.error('llms.txt error:', err.message);
+    await retrySoon();
     return null;
   }
 }

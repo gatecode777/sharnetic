@@ -7,7 +7,9 @@ import { getAllProducts, getProductBySlug } from './controllers/publicProductCon
 import { getAllSellers, getSellerById } from './controllers/sellerController';
 import { getAllCategories } from './controllers/categoryController';
 import { categoryPath } from '@/lib/routes';
-import { CATALOG_TAG } from './revalidate';
+import { CATALOG_TAG, RELATED_TAG, RELATED_LIMIT, relatedTag } from './revalidate';
+import { CATALOG_MAX_AGE, retrySoon } from './cacheTimes';
+import { toCard, toRelated, toDetail, toSellerProfile, toHomeCategory, toHomeSeller } from './pagePayload';
 
 /**
  * Server-side data for public pages.
@@ -85,9 +87,8 @@ const cacheKey = (query = {}) =>
     .sort()
     .reduce((acc, k) => ({ ...acc, [k]: String(query[k]) }), {});
 
-// Admin edits clear these immediately (server/revalidate.js); the 1 hour limit covers changes made
-// outside the website, such as scripts or direct database edits.
-const CACHE_OPTIONS = { revalidate: 3600, tags: [CATALOG_TAG] };
+// Admin edits clear these immediately (server/revalidate.js); see server/cacheTimes.js.
+const CACHE_OPTIONS = { revalidate: CATALOG_MAX_AGE, tags: [CATALOG_TAG] };
 
 const cachedCategories = unstable_cache(
   async () => (await runOrThrow(getAllCategories, { isActive: 'true' })).categories || [],
@@ -114,20 +115,29 @@ export const getCategoryBySlugOrId = cache(async (value) => {
   return categories.find((c) => c.slug === value) || categories.find((c) => c._id === value) || null;
 });
 
-/** Product list (cached 60s per filter/page combination). */
+/*
+ * Free-text searches are not stored: every new phrase (typed by people or bots) would add a
+ * cache entry that is rarely read again. They query the database directly.
+ */
+
+/** Product list (cached per category/page combination). */
 export async function getProducts(query) {
   try {
-    return await cachedProducts(cacheKey(query));
+    const key = cacheKey(query);
+    if (key.search) return await runOrThrow(getAllProducts, key);
+    return await cachedProducts(key);
   } catch (err) {
     console.error('getProducts error:', err.message);
     return null;
   }
 }
 
-/** Supplier list (cached 60s per filter/page combination). */
+/** Supplier list (cached per category/city/page combination). */
 export async function getSellers(query) {
   try {
-    return await cachedSellers(cacheKey(query));
+    const key = cacheKey(query);
+    if (key.search) return await runOrThrow(getAllSellers, key);
+    return await cachedSellers(key);
   } catch (err) {
     console.error('getSellers error:', err.message);
     return null;
@@ -141,11 +151,30 @@ export async function getHomeData() {
     getProducts({ limit: 8, sort: '-createdAt', isActive: 'true' }),
     getSellers({ limit: 6 }),
   ]);
+  if (!categories || !products || !sellers) await retrySoon();
   return {
-    categories,
-    products: products ? products.products || [] : null,
-    sellers: sellers ? sellers.sellers || [] : null,
+    categories: categories ? categories.map(toHomeCategory) : null,
+    products: products ? (products.products || []).map(toCard) : null,
+    sellers: sellers ? (sellers.sellers || []).map(toHomeSeller) : null,
   };
+}
+
+/**
+ * Newest products of one category, for the "related products" block of product pages. It has its
+ * own tags so editing one product does not refresh the product pages of every other category.
+ */
+async function getRelatedProducts(categoryId) {
+  const query = cacheKey({ category: categoryId, limit: RELATED_LIMIT });
+  try {
+    const cached = unstable_cache((q) => runOrThrow(getAllProducts, q), ['finoxis-related'], {
+      revalidate: CATALOG_MAX_AGE,
+      tags: [RELATED_TAG, relatedTag(categoryId)],
+    });
+    return (await cached(query)).products || [];
+  } catch (err) {
+    console.error('getRelatedProducts error:', err.message);
+    return null;
+  }
 }
 
 /** /shop filters read from the URL, normalised the way Shop.jsx reads them. */
@@ -232,10 +261,14 @@ export const getProductPageData = cache(async (slug) => {
     const categoryId = product.category?._id || product.category;
     let related = [];
     if (categoryId) {
-      const rel = await getProducts({ category: categoryId, limit: 5 });
-      related = (rel?.products || []).filter((p) => p._id !== product._id).slice(0, 4);
+      const newest = await getRelatedProducts(String(categoryId));
+      if (!newest) await retrySoon();
+      related = (newest || [])
+        .filter((p) => p._id !== product._id)
+        .slice(0, RELATED_LIMIT - 1)
+        .map(toRelated);
     }
-    return { product, related };
+    return { product: toDetail(product), related };
   }
 
   if (result.status === 404) {
@@ -245,10 +278,10 @@ export const getProductPageData = cache(async (slug) => {
       return { redirectTo: category ? categoryPath(category) : '/shop' };
     } catch (err) {
       console.error('getProductPageData lookup error:', err.message);
-      return null;
     }
   }
 
+  await retrySoon();
   return null;
 });
 
@@ -259,13 +292,15 @@ export const getProductPageData = cache(async (slug) => {
 export const getSellerPageData = cache(async (id) => {
   const result = await runController(getSellerById, { params: { id } });
   const data = okData(result);
-  if (data) return { seller: data.seller, products: data.products || [] };
+  if (data) return toSellerProfile(data.seller, data.products || []);
   if (result.status === 404) return { notFound: true };
+  await retrySoon();
   return null;
 });
 
 /** Total active products (the number the About page shows). */
 export async function getActiveProductCount() {
   const data = await getProducts({ limit: 1 });
+  if (!data) await retrySoon();
   return data ? data.totalProducts || 0 : null;
 }
