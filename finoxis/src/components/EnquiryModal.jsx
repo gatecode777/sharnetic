@@ -175,6 +175,7 @@ const EnquiryModal = ({ isOpen, onClose, product, seller, initialMessage = '', i
                   <img
                     src={formatImageUrl(product.images?.[0])}
                     alt={product.name}
+                    title={product.name}
                     referrerPolicy="no-referrer"
                     className="w-16 h-16 object-cover rounded-lg border bg-white flex-shrink-0"
                     onError={(e) => { e.target.onerror = null; e.target.src = '/default-product.png'; }}

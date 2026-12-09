@@ -125,6 +125,7 @@ const ProductDetails = ({ initialProduct, initialRelated }) => {
                 <img
                   src={getProductImage(product, selectedImage)}
                   alt={product.name}
+                  title={product.name}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain"
@@ -149,6 +150,7 @@ const ProductDetails = ({ initialProduct, initialRelated }) => {
                       <img
                         src={getProductImage(product, index)}
                         alt={`Thumbnail ${index + 1}`}
+                        title={`Thumbnail ${index + 1}`}
                         loading="lazy"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
@@ -356,6 +358,7 @@ const ProductDetails = ({ initialProduct, initialRelated }) => {
                     <img
                       src={getProductImage(relProd, 0)}
                       alt={relProd.name}
+                      title={relProd.name}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition"
                       onError={(e) => { e.target.onerror = null; e.target.src = '/default-product.png'; }}

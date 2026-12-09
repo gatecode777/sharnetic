@@ -203,6 +203,7 @@ const CartPage = () => {
                         <img
                           src={getProductImage(product)}
                           alt={product.images?.[0]?.alt || product.name}
+                          title={product.images?.[0]?.alt || product.name}
                           onError={(e) => { e.target.src = '/default-product.png'; }}
                         />
                       </div>

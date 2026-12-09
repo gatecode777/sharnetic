@@ -587,6 +587,7 @@ const ProductForm = () => {
                     <img
                       src={url.startsWith('http') ? url : `${BASE_URL}/uploads/products/${url}`}
                       alt={`Product ${index + 1}`}
+                      title={`Product ${index + 1}`}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       onError={(e) => {
                         e.target.onerror = null;
@@ -668,6 +669,7 @@ const ProductForm = () => {
                     <img
                       src={preview}
                       alt="Uploaded File"
+                      title="Uploaded File"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <span style={{

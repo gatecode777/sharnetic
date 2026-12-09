@@ -167,7 +167,7 @@ const AdminProfile = () => {
             <div className="ap-avatar-wrap">
               <div className="ap-avatar">
                 {admin?.profile ? (
-                  <img src={admin.profile} alt={admin.fullName} />
+                  <img src={admin.profile} alt={admin.fullName} title={admin.fullName} />
                 ) : (
                   <span className="ap-initials">{getInitials(admin?.fullName)}</span>
                 )}

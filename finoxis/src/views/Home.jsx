@@ -282,6 +282,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                                             <img
                                                 src={getCategoryImage(category)}
                                                 alt={category.name}
+                                                title={category.name}
                                                 loading="lazy"
                                                 decoding="async"
                                                 className="w-full h-full object-cover"

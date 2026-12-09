@@ -238,6 +238,7 @@ const OrderDetails = () => {
                   <img 
                     src={item.image ? (item.image.startsWith('http') ? item.image : `${IMAGE_URL}/uploads/products/${item.image}`) : '/default-product.png'} 
                     alt={item.name}
+                    title={item.name}
                     onError={(e) => { e.target.src = '/default-product.png'; }}
                   />
                 </div>

@@ -78,6 +78,7 @@ const ProductCard = ({ product, onEnquiry }) => {
               ref={imgRef}
               src={imageUrl}
               alt={product.name}
+              title={product.name}
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

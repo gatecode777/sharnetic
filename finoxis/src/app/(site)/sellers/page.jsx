@@ -2,15 +2,14 @@ import { Suspense } from 'react';
 import SellersPage from '@/views/Sellers';
 import { getSellersPageData, readSellerFilters } from '@/server/pageData';
 import { buildQuery } from '@/server/seo';
+import { pageMeta } from '@/lib/seoMeta';
 
 // Rendered per request (reads ?page= etc.); data comes from the shared data cache in server/pageData.js.
 
 export async function generateMetadata({ searchParams }) {
   const filters = readSellerFilters(await searchParams);
   return {
-    title: filters.page > 1 ? `Verified Suppliers - Page ${filters.page}` : 'Verified Suppliers',
-    description:
-      'Directory of verified Indian manufacturers, wholesalers and exporters on Finoxis — filter by industry category and city.',
+    ...pageMeta('/sellers', filters.page),
     alternates: { canonical: `/sellers${buildQuery(filters)}` },
   };
 }

@@ -284,6 +284,7 @@ const AdminCategories = () => {
                           <img
                             src={`${IMAGE_URL}/uploads/categories/${cat.image}`}
                             alt={cat.name}
+                            title={cat.name}
                             className="category-thumbnail"
                             onError={(e) => { e.target.src = '/default-category.png'; }}
                           />
@@ -356,7 +357,7 @@ const AdminCategories = () => {
                 <div className="image-upload-area">
                   {imagePreview ? (
                     <div className="image-preview-container">
-                      <img src={imagePreview} alt="Preview" className="image-preview" />
+                      <img src={imagePreview} alt="Preview" title="Preview" className="image-preview" />
                       <button
                         type="button"
                         className="remove-image-btn"
