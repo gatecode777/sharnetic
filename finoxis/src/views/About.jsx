@@ -196,7 +196,7 @@ const About = ({ initialProductCount }) => {
                             </Link>
                         </div>
                         <div className="story-image" data-aos="fade-left">
-                            <img src="/about.jpg" alt="Our Story" />
+                            <img src="/about.jpg" alt="Our Story" title="Our Story" />
                             <div className="story-badge">
                                 <i className="fas fa-star"></i>
                                 <span>Trusted by 10,000+ Customers</span>
@@ -260,7 +260,7 @@ const About = ({ initialProductCount }) => {
                         {team.map((member, index) => (
                             <div key={index} className="team-card" data-aos="fade-up" data-aos-delay={index * 100}>
                                 <div className="team-image">
-                                    <img src={member.image} alt={member.name} />
+                                    <img src={member.image} alt={member.name} title={member.name} />
                                     <div className="team-social">
                                         {member.social.linkedin && (
                                             <a href={member.social.linkedin} target="_blank" rel="noopener noreferrer">
@@ -360,7 +360,7 @@ const About = ({ initialProductCount }) => {
                             </div>
                             <p className="testimonial-text">"Excellent shopping experience! The product quality is amazing and delivery was faster than expected. Highly recommended!"</p>
                             <div className="testimonial-author">
-                                <img src="/Blog2.jpg" alt="Customer" />
+                                <img src="/Blog2.jpg" alt="Customer" title="Customer" />
                                 <div>
                                     <h4>Rahul Mehta</h4>
                                     <p>Verified Buyer</p>
@@ -375,7 +375,7 @@ const About = ({ initialProductCount }) => {
                             </div>
                             <p className="testimonial-text">"Great customer service! Had an issue with my order and they resolved it immediately. Will definitely shop again."</p>
                             <div className="testimonial-author">
-                                <img src="/Blog2.jpg" alt="Customer" />
+                                <img src="/Blog2.jpg" alt="Customer" title="Customer" />
                                 <div>
                                     <h4>Priya Singh</h4>
                                     <p>Verified Buyer</p>
@@ -390,7 +390,7 @@ const About = ({ initialProductCount }) => {
                             </div>
                             <p className="testimonial-text">"Best online shopping platform! Wide variety of products and amazing discounts. Love shopping here!"</p>
                             <div className="testimonial-author">
-                                <img src="/Blog2.jpg" alt="Customer" />
+                                <img src="/Blog2.jpg" alt="Customer" title="Customer" />
                                 <div>
                                     <h4>Amit Kumar</h4>
                                     <p>Verified Buyer</p>

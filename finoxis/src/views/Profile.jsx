@@ -250,7 +250,8 @@ const ProfilePage = () => {
           <div className="avatar-wrapper">
             <img 
               src={imagePreview || '/default-user.jpg'} 
-              alt="Profile" 
+              alt="Profile"
+              title="Profile"
               className="profile-avatar-p" 
               onError={(e) => { e.target.src = '/default-user.jpg'; }}
             />
@@ -464,6 +465,8 @@ const ProfilePage = () => {
 
   return (
     <div className="profile-page">
+      {/* Page heading for screen readers and crawlers; the layout already shows the user's name. */}
+      <h1 className="sr-only">My Profile</h1>
       {/* Message Toast */}
       {showMessage && (
         <div className={`profile-toast profile-toast--${message.type}`}>
@@ -483,7 +486,8 @@ const ProfilePage = () => {
           <div className="sidebar-user">
             <img 
               src={imagePreview || '/default-user.jpg'} 
-              alt="Profile" 
+              alt="Profile"
+              title="Profile"
               className="sidebar-avatar" 
               onError={(e) => { e.target.src = '/default-user.jpg'; }}
             />

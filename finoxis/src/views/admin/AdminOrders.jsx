@@ -181,6 +181,7 @@ const DetailsModal = ({ order, onClose, onUpdateStatus }) => (
                   <img
                     src={getProductImage(item.image)}
                     alt={item.name}
+                    title={item.name}
                     onError={(e) => { e.target.src = '/default-product.png'; }}
                   />
                   <div className="ao-detail-item__info">

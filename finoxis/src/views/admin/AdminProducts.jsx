@@ -329,6 +329,7 @@ const AdminProducts = () => {
                   <img
                     src={getProductImage(product)}
                     alt={product.images?.[0]?.alt || product.name}
+                    title={product.images?.[0]?.alt || product.name}
                     referrerPolicy="no-referrer"
                     onError={(e) => { e.target.src = '/default-product.png'; }}
                   />
@@ -459,6 +460,7 @@ const AdminProducts = () => {
                     <img
                       src={getProductImage(selectedProduct, currentImageIndex)}
                       alt={selectedProduct.images?.[currentImageIndex]?.alt || selectedProduct.name}
+                      title={selectedProduct.images?.[currentImageIndex]?.alt || selectedProduct.name}
                       referrerPolicy="no-referrer"
                       onError={(e) => { e.target.src = '/default-product.png'; }}
                     />
@@ -499,6 +501,7 @@ const AdminProducts = () => {
                           <img
                             src={img.url?.startsWith('http') ? img.url : `${BASE_URL}/uploads/products/${img.url}`}
                             alt={img.alt || `${selectedProduct.name} ${idx + 1}`}
+                            title={img.alt || `${selectedProduct.name} ${idx + 1}`}
                             onError={(e) => { e.target.src = '/default-product.png'; }}
                           />
                         </div>

@@ -122,6 +122,7 @@ const MainHeader = () => {
               <img
                 src="/finoxis_logo.png"
                 alt="Finoxis"
+                title="Finoxis"
                 style={{ height: '46px', width: 'auto' }}
                 className="h-11 md:h-12 w-auto object-contain"
               />

@@ -137,7 +137,7 @@ const AdminLayout = ({ children }) => {
               >
                 <div className="profile-avatar">
                   {adminData.profile ? (
-                    <img src={adminData.profile} alt={adminData.firstName} />
+                    <img src={adminData.profile} alt={adminData.firstName} title={adminData.firstName} />
                   ) : (
                     <i className="fas fa-user"></i>
                   )}

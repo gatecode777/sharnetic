@@ -176,6 +176,7 @@ const OrderDetailModal = ({ order, onClose, onCancel }) => {
                   <img
                     src={getProductImage(item.image)}
                     alt={item.name}
+                    title={item.name}
                     onError={(e) => { e.target.src = '/default-product.png'; }}
                   />
                   <div className="detail-item__info">
@@ -276,6 +277,7 @@ const OrderCard = ({ order, onViewDetail, onCancel }) => {
             <img
               src={getProductImage(item.image)}
               alt={item.name}
+              title={item.name}
               onError={(e) => { e.target.src = '/default-product.png'; }}
             />
           </div>

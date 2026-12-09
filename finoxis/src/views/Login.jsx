@@ -2,17 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { cleanEmail, emailError } from '@/lib/validation';
 
 const Login = () => {
   const { login } = useAuth();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  // React Router's location.state.from is replaced by a ?from=/path query param.
-  const fromParam = searchParams.get('from');
-  const from = fromParam && fromParam.startsWith('/') && !fromParam.startsWith('//') ? fromParam : '/';
 
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
@@ -34,6 +30,10 @@ const Login = () => {
     setError('');
     try {
       await login(formData.email, formData.password);
+      // Where to go after login: the ?from=/path query param. Read here (not with useSearchParams)
+      // so the page renders fully on the server, heading included.
+      const fromParam = new URLSearchParams(window.location.search).get('from');
+      const from = fromParam && fromParam.startsWith('/') && !fromParam.startsWith('//') ? fromParam : '/';
       router.replace(from);
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');
@@ -47,7 +47,7 @@ const Login = () => {
       {/* Left panel — visual */}
       <div className="auth-visual">
         <div className="auth-visual-overlay" />
-        <img src="/about.jpg" alt="Fresh produce" className="auth-bg-img" />
+        <img src="/about.jpg" alt="Fresh produce" title="Fresh produce" className="auth-bg-img" />
         <div className="auth-visual-content">
           <div className="auth-logo-big">
             <span className="logo-onions">Finoxis</span>

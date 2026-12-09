@@ -326,7 +326,7 @@ const AdminUsers = () => {
                     <div className="user-info">
                       <div className="user-avatar">
                         {user.profile ? (
-                          <img src={`${apiUrl}/uploads/profiles/${user.profile}`} alt={user.firstName} />
+                          <img src={`${apiUrl}/uploads/profiles/${user.profile}`} alt={user.firstName} title={user.firstName} />
                         ) : (
                           <i className="fas fa-user"></i>
                         )}

@@ -85,7 +85,7 @@ const Register = () => {
       {/* Left panel */}
       <div className="auth-visual">
         <div className="auth-visual-overlay" />
-        <img src="/banner.jpg" alt="Fresh produce" className="auth-bg-img" />
+        <img src="/banner.jpg" alt="Fresh produce" title="Fresh produce" className="auth-bg-img" />
         <div className="auth-visual-content">
           <div className="auth-logo-big">
             <span className="logo-onions">Finoxis</span>

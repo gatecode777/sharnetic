@@ -501,6 +501,7 @@ const CheckoutPage = () => {
                       <img
                         src={getProductImage(item)}
                         alt={item.product.name}
+                        title={item.product.name}
                         onError={(e) => { e.target.src = '/default-product.png'; }}
                       />
                       <span className="checkout-item__qty">{item.quantity}</span>
