@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { productAPI, adminCategoryAPI, sellerAPI } from '@/lib/api';
 import ProductCard from '@/components/ProductCard';
-import EnquiryModal from '@/components/EnquiryModal';
+import dynamic from 'next/dynamic';
+
+// Loaded only when a visitor opens it, so it is not part of the home page's startup JavaScript.
+const EnquiryModal = dynamic(() => import('@/components/EnquiryModal'), { ssr: false });
 import { BASE_URL } from '@/lib/config';
 import { categoryPath, sellerPath } from '@/lib/routes';
 import { cleanPhone, isValidPhone, phoneInputProps } from '@/lib/validation';
@@ -151,7 +154,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         {/* Hero Text */}
                         <div className="lg:col-span-7">
-                            <span className="inline-block bg-yellow-400 text-blue-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-4 shadow">
+                            <span className="inline-block bg-yellow-400 text-blue-900 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-4 shadow">
                                 Direct Manufacturer Deals
                             </span>
                             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4">
@@ -176,10 +179,10 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                         {/* Quick Post Requirement Box (IndiaMART style) */}
                         <div className="lg:col-span-5 bg-white text-gray-800 rounded-2xl p-6 shadow-2xl border border-gray-100">
                             <div className="border-b pb-3 mb-4">
-                                <h3 className="text-lg font-bold text-gray-900 flex items-center">
+                                <h2 className="text-lg font-bold text-gray-900 flex items-center">
                                     <i className="fas fa-paper-plane text-blue-600 mr-2"></i>
                                     Post Your Buying Requirement
-                                </h3>
+                                </h2>
                                 <p className="text-xs text-gray-500 mt-0.5">
                                     Tell us what you need & get competitive quotes
                                 </p>
@@ -280,9 +283,11 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                                     <div className="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3 overflow-hidden border border-blue-100 group-hover:scale-105 transition-transform">
                                         {getCategoryImage(category) ? (
                                             <img
-                                                src={getCategoryImage(category)}
+                                                src={`${getCategoryImage(category)}?w=160`}
                                                 alt={category.name}
                                                 title={category.name}
+                                                width={80}
+                                                height={80}
                                                 loading="lazy"
                                                 decoding="async"
                                                 className="w-full h-full object-cover"
@@ -295,10 +300,10 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                                             <i className="fas fa-tags text-2xl text-blue-500"></i>
                                         )}
                                     </div>
-                                    <h4 className="text-sm font-bold text-gray-800 group-hover:text-blue-600 transition-colors">
+                                    <h3 className="text-sm font-bold text-gray-800 group-hover:text-blue-600 transition-colors">
                                         {category.name}
-                                    </h4>
-                                    <span className="text-[11px] text-gray-500 mt-1 bg-gray-100 px-2 py-0.5 rounded-full">
+                                    </h3>
+                                    <span className="text-[11px] text-gray-600 mt-1 bg-gray-100 px-2 py-0.5 rounded-full">
                                         {category.productCount || 0}+ Products
                                     </span>
                                 </Link>
@@ -347,7 +352,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                 <section className="mb-14">
                     <div className="flex items-center justify-between mb-6">
                         <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-green-600">
+                            <span className="text-xs font-bold uppercase tracking-wider text-green-700">
                                 Verified Manufacturers & Exporters
                             </span>
                             <h2 className="text-2xl font-extrabold text-gray-900 tracking-tight">
@@ -460,7 +465,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                             <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
                                 <i className="fas fa-industry"></i>
                             </div>
-                            <h4 className="font-bold text-gray-900 text-sm mb-1">Direct Factory Prices</h4>
+                            <h3 className="font-bold text-gray-900 text-sm mb-1">Direct Factory Prices</h3>
                             <p className="text-xs text-gray-500">Cut middlemen. Negotiate bulk wholesale rates directly with manufacturers.</p>
                         </div>
 
@@ -468,7 +473,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                             <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
                                 <i className="fas fa-shield-alt"></i>
                             </div>
-                            <h4 className="font-bold text-gray-900 text-sm mb-1">GST Verified Suppliers</h4>
+                            <h3 className="font-bold text-gray-900 text-sm mb-1">GST Verified Suppliers</h3>
                             <p className="text-xs text-gray-500">All registered suppliers have verified credentials, GSTIN, and business addresses.</p>
                         </div>
 
@@ -476,7 +481,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                             <div className="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
                                 <i className="fas fa-comments"></i>
                             </div>
-                            <h4 className="font-bold text-gray-900 text-sm mb-1">Instant Quotes</h4>
+                            <h3 className="font-bold text-gray-900 text-sm mb-1">Instant Quotes</h3>
                             <p className="text-xs text-gray-500">Submit an enquiry and receive multiple competitive quotes on Call & WhatsApp.</p>
                         </div>
 
@@ -484,15 +489,15 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                             <div className="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
                                 <i className="fas fa-truck-moving"></i>
                             </div>
-                            <h4 className="font-bold text-gray-900 text-sm mb-1">Pan-India Reach</h4>
+                            <h3 className="font-bold text-gray-900 text-sm mb-1">Pan-India Reach</h3>
                             <p className="text-xs text-gray-500">Suppliers ready to dispatch bulk lots across major industrial hubs in India.</p>
                         </div>
                     </div>
                 </section>
             </div>
 
-            {/* Global Enquiry Modal */}
-            <EnquiryModal
+            {/* Global Enquiry Modal (mounted only while open; it resets its form on open either way) */}
+            {isEnquiryOpen && <EnquiryModal
                 isOpen={isEnquiryOpen}
                 onClose={() => setIsEnquiryOpen(false)}
                 product={selectedProduct}
@@ -500,7 +505,7 @@ const HomeContent = ({ initialCategories, initialProducts, initialSellers }) => 
                 // Only what the visitor typed in the homepage form — no extra text added.
                 initialMessage={heroRequirement}
                 initialPhone={heroPhone}
-            />
+            />}
         </main>
     );
 };

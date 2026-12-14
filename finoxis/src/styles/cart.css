@@ -3,7 +3,6 @@
    Aesthetic: Warm organic, earthy, clean editorial
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 :root {
   --cart-green: #ff7934;
@@ -25,7 +24,7 @@
 }
 
 .cart-page {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   background: var(--cart-earth);
   min-height: 100vh;
   padding-bottom: 80px;
@@ -73,7 +72,7 @@
 }
 
 .cart-page__header h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 2.2rem;
   font-weight: 700;
   color: #fff;
@@ -183,7 +182,7 @@
 }
 
 .cart-login-gate__inner h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 1.7rem;
   color: var(--cart-text);
   margin: 0 0 12px;
@@ -211,7 +210,7 @@
   gap: 8px;
   padding: 12px 28px;
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
@@ -276,7 +275,7 @@
 }
 
 .cart-empty h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 1.8rem;
   color: var(--cart-text);
   margin: 0 0 12px;
@@ -544,7 +543,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--cart-muted);
@@ -579,7 +578,7 @@
 }
 
 .cart-summary__title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--cart-text);
@@ -677,7 +676,7 @@
   color: #fff;
   border: none;
   border-radius: 12px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;

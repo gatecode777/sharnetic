@@ -68,7 +68,7 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    <div className="text-center mt-8 text-gray-500 text-xs">
+                    <div className="text-center mt-8 text-gray-400 text-xs">
                         <p>&copy; 2026 FINOXIS TECHNOLOGIES PRIVATE LIMITED. All rights reserved.</p>
                         <p className="mt-1">Connecting Indian Manufacturers, Exporters, and Wholesale Buyers.</p>
                     </div>

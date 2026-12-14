@@ -3,13 +3,12 @@
    Aesthetic: Warm organic, earthy tones, fresh & natural
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 /* ---- Reset & Page layout ---- */
 .auth-page {
   min-height: 100vh;
   display: flex;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   background: #faf8f4;
 }
 
@@ -53,7 +52,7 @@
 }
 
 .auth-logo-big {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 2rem;
@@ -64,7 +63,7 @@
 .logo-onions { color: #2874f0; }
 
 .auth-tagline {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 2.6rem;
   font-weight: 700;
   line-height: 1.2;
@@ -167,7 +166,7 @@
 }
 
 .auth-form-header h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-playfair), serif;
   font-size: 2rem;
   font-weight: 700;
   color: #1a2a10;
@@ -244,7 +243,7 @@
   padding: 0.75rem 2.8rem 0.75rem 2.6rem;
   border: 1.5px solid #dde8d0;
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.92rem;
   color: #1a2a10;
   background: #fff;
@@ -323,7 +322,7 @@
   color: #fff;
   border: none;
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -374,7 +373,7 @@
   background: transparent;
   border: 1.5px solid #dde8d0;
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
   color: #2874f0;
