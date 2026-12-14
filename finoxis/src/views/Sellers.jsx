@@ -139,7 +139,7 @@ const SellersPage = ({ initialFilters, initialData, initialCategories }) => {
         {/* Banner */}
         <div className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl p-8 mb-8 shadow-sm">
           <div className="max-w-3xl">
-            <span className="bg-yellow-400 text-blue-950 font-black text-xs px-2.5 py-1 rounded uppercase tracking-wider mb-2 inline-block">
+            <span className="bg-yellow-400 text-blue-900 font-black text-xs px-2.5 py-1 rounded uppercase tracking-wider mb-2 inline-block">
               Verified B2B Directory
             </span>
             <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1 mb-3">

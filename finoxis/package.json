@@ -5,7 +5,10 @@
   "type": "module",
   "description": "Finoxis - B2B Marketplace & Verified Indian Manufacturers Directory (Next.js)",
   "scripts": {
+    "icons": "node scripts/build-fontawesome.mjs",
+    "predev": "node scripts/build-fontawesome.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-fontawesome.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -35,7 +38,11 @@
     "uuid": "^13.0.2"
   },
   "devDependencies": {
+    "@fullhuman/postcss-purgecss": "^7.0.2",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6"
+    "eslint-config-next": "^16.4.6",
+    "postcss": "^8.5.34",
+    "purgecss": "^7.0.2",
+    "subset-font": "^2.10.0"
   }
 }

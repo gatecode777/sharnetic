@@ -3,7 +3,6 @@
    Aesthetic: Warm editorial, clean cards, organic warmth
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 :root {
   --or-green: #cd5091;
@@ -24,7 +23,7 @@
 }
 
 .orders-page {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   background: var(--or-earth);
   min-height: 100vh;
   padding-bottom: 80px;
@@ -61,7 +60,7 @@
 }
 
 .orders-header h1 {
-  font-family: 'Lora', serif;
+  font-family: var(--font-lora), serif;
   font-size: 2rem;
   font-weight: 700;
   color: #fff;
@@ -123,7 +122,7 @@
   border: none;
   background: rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.72);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.83rem;
   font-weight: 500;
   cursor: pointer;
@@ -215,7 +214,7 @@
 }
 
 .orders-empty h2 {
-  font-family: 'Lora', serif;
+  font-family: var(--font-lora), serif;
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--or-text);
@@ -258,7 +257,7 @@
   font-size: 0.82rem;
   cursor: pointer;
   text-decoration: underline;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
 }
 
 /* ── Orders List ── */
@@ -313,7 +312,7 @@
 }
 
 .order-card__number {
-  font-family: 'Lora', serif;
+  font-family: var(--font-lora), serif;
   font-size: 1rem;
   font-weight: 600;
   color: var(--or-text);
@@ -450,7 +449,7 @@
   gap: 6px;
   padding: 8px 16px;
   border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -497,7 +496,7 @@
   border: 1.5px solid var(--or-border);
   border-radius: 8px;
   background: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--or-text);
@@ -537,7 +536,7 @@
   white-space: nowrap;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   animation: toastIn 0.3s ease;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
 }
 
 .orders-toast--success {
@@ -627,7 +626,7 @@
 }
 
 .cancel-modal__header h3 {
-  font-family: 'Lora', serif;
+  font-family: var(--font-lora), serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--or-red);
@@ -692,7 +691,7 @@
   border: 1.5px solid var(--or-border);
   border-radius: 8px;
   background: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--or-muted);
@@ -730,7 +729,7 @@
   border: 1.5px solid var(--or-border);
   border-radius: 8px;
   background: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--or-muted);
@@ -749,7 +748,7 @@
   border-radius: 8px;
   background: var(--or-red);
   color: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -802,7 +801,7 @@
 }
 
 .detail-modal__header h3 {
-  font-family: 'Lora', serif;
+  font-family: var(--font-lora), serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--or-text);
@@ -1149,7 +1148,7 @@
   gap: 7px;
   padding: 10px 20px;
   border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;

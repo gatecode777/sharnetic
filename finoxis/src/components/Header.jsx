@@ -120,9 +120,12 @@ const MainHeader = () => {
             {/* Logo */}
             <Link href="/" className="flex items-center flex-shrink-0 hover:opacity-95 transition">
               <img
-                src="/finoxis_logo.png"
+                src="/finoxis_logo.webp"
                 alt="Finoxis"
                 title="Finoxis"
+                width={186}
+                height={46}
+                fetchPriority="high"
                 style={{ height: '46px', width: 'auto' }}
                 className="h-11 md:h-12 w-auto object-contain"
               />
@@ -146,6 +149,7 @@ const MainHeader = () => {
                 <button
                   type="submit"
                   className="search-submit-btn"
+                  aria-label="Search"
                 >
                   <i className="fas fa-search text-xs"></i>
                   <span>Search</span>

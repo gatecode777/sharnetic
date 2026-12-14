@@ -122,7 +122,7 @@ const ProductCard = ({ product, onEnquiry }) => {
               <span className="text-xs text-gray-500 font-medium ml-1">/ {unit}</span>
             </div>
             {product.pricing?.oldPrice && (
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-xs text-gray-500 line-through">
                 ₹{product.pricing.oldPrice.toLocaleString()}
               </span>
             )}
