@@ -23,17 +23,25 @@ import '@/styles/index.css';
 import '@/styles/responsive.css';
 
 import Script from 'next/script';
-import { DM_Sans, DM_Mono, Playfair_Display, Lora } from 'next/font/google';
+import localFont from 'next/font/local';
 import Providers from './providers';
 import { SITE_URL } from '@/lib/site';
 
-// Self-hosted at build time (no render-blocking request to fonts.googleapis.com).
-// preload: false — each font file is fetched only on pages whose CSS actually uses it
+// Font files live in src/app/fonts (latin subset from Google Fonts, SIL Open Font License).
+// They are bundled from the repo, so the build never has to download anything from Google
+// (some hosts' build servers cannot reach Google, which made the build hang).
+// preload: false — each file is fetched only on pages whose CSS uses it
 // (login/register, admin profile, legacy cart/checkout/orders), never on the home page.
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-dm-sans', display: 'swap', preload: false });
-const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-dm-mono', display: 'swap', preload: false });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-playfair', display: 'swap', preload: false });
-const lora = Lora({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-lora', display: 'swap', preload: false });
+const dmSans = localFont({ src: './fonts/DMSans-variable.woff2', weight: '300 700', variable: '--font-dm-sans', display: 'swap', preload: false });
+const dmMono = localFont({
+  src: [
+    { path: './fonts/DMMono-400.woff2', weight: '400' },
+    { path: './fonts/DMMono-500.woff2', weight: '500' },
+  ],
+  variable: '--font-dm-mono', display: 'swap', preload: false,
+});
+const playfair = localFont({ src: './fonts/PlayfairDisplay-variable.woff2', weight: '500 700', variable: '--font-playfair', display: 'swap', preload: false });
+const lora = localFont({ src: './fonts/Lora-variable.woff2', weight: '500 700', variable: '--font-lora', display: 'swap', preload: false });
 const fontVariables = [dmSans.variable, dmMono.variable, playfair.variable, lora.variable].join(' ');
 
 export const metadata = {
