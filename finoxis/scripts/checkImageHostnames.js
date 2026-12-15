@@ -13,7 +13,7 @@ async function check() {
         try {
           const host = new URL(u).hostname;
           domains.add(host);
-        } catch(e) {}
+        } catch (e) { }
       }
     });
   });
