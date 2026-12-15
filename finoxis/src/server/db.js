@@ -28,7 +28,12 @@ export default async function connectDB() {
 
   if (!cached.promise) {
     cached.promise = mongoose
-      .connect(process.env.MONGODB_URI)
+      .connect(process.env.MONGODB_URI, {
+        // Fail fast if the DB is unreachable (e.g. Atlas IP allow-list blocks the build server)
+        // so `next build` never sits waiting; pages already fall back when data is null.
+        serverSelectionTimeoutMS: 8000,
+        connectTimeoutMS: 8000,
+      })
       .then((m) => {
         console.log('✅ MongoDB Connected');
         return m;
